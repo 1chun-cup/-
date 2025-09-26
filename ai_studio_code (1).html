@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💘 戀愛性格心理測驗（高中生版）</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+        h1 {
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        h1::after {
+            content: '✨';
+            position: absolute;
+            right: -30px;
+            top: -10px;
+            font-size: 0.6em;
+        }
+        h2 {
+            color: #673ab7;
+            border-bottom: 2px solid #ede7f6;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+        h3 {
+            color: #e91e63;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        h3::before {
+            content: '👉';
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        .question-section {
+            background-color: #fcfcfc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #f0f0f0;
+        }
+        .question-item {
+            margin-bottom: 25px;
+        }
+        .question-item p {
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #4a4a4a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            counter-increment: question-number;
+        }
+        .question-item p::before {
+            content: counter(question-number) '.';
+            margin-right: 10px;
+            color: #673ab7;
+            font-size: 1.1em;
+        }
+        .options {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        .options li {
+            background-color: #f5f5f5;
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            font-size: 1em;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        .options li:hover {
+            background-color: #eceff1;
+            transform: translateY(-2px);
+        }
+        .options li input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #e91e63; /* 改變單選按鈕的顏色 */
+        }
+        .options li label {
+            flex-grow: 1;
+            cursor: pointer;
+        }
+        .options li span.score {
+            font-weight: bold;
+            color: #e91e63;
+            margin-left: 8px;
+        }
+        .submit-btn {
+            display: block;
+            width: 200px;
+            padding: 15px 20px;
+            margin: 40px auto 20px auto;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.3);
+        }
+        .submit-btn:hover {
+            background-color: #d81b60;
+            transform: translateY(-3px);
+        }
+        .result-section {
+            display: none; /* 預設隱藏 */
+            background-color: #fefefe;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid #f0f0f0;
+            animation: fadeIn 1s forwards; /* 添加顯示動畫 */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .result-header h2 {
+            color: #673ab7;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .result-header p {
+            font-size: 1.2em;
+            color: #e91e63;
+            font-weight: bold;
+        }
+        .final-score {
+            font-size: 1.5em;
+            color: #e91e63;
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+        .result-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f7f7f7;
+            border-radius: 10px;
+            border-left: 4px solid #673ab7;
+        }
+        .result-item:nth-child(even) {
+            border-left-color: #e91e63;
+        }
+        .result-item h4 {
+            color: #673ab7;
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .result-item:nth-child(even) h4 {
+            color: #e91e63;
+        }
+        .result-item h4::before {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .result-item.active {
+            background-color: #fff9c4; /* 高亮顯示選中的結果 */
+            border-color: #ffc107;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+            transform: scale(1.02);
+            transition: all 0.5s ease;
+        }
+        .result-item.active h4 {
+            color: #ff9800 !important;
+        }
+        .result-item:nth-child(1) h4::before { content: '👑'; }
+        .result-item:nth-child(2) h4::before { content: '🚀'; }
+        .result-item:nth-child(3) h4::before { content: '🌳'; }
+        .result-item:nth-child(4) h4::before { content: '💧'; }
+        .result-item:nth-child(5) h4::before { content: '🦉'; }
+
+        .result-item p {
+            margin-bottom: 8px;
+            color: #444;
+        }
+        .result-item p strong {
+            color: #e91e63;
+        }
+        .result-item:nth-child(even) p strong {
+            color: #673ab7;
+        }
+        .score-range {
+            font-weight: bold;
+            color: #ff5722;
+            background-color: #ffe0b2;
+            padding: 3px 8px;
+            border-radius: 5px;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #888;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💘 戀愛性格心理測驗（高中生版）</h1>
+        <p style="text-align: center; margin-bottom: 25px; font-size: 1.1em; color: #673ab7;">
+            選出最符合你的選項，看看你是哪種戀愛性格！
+        </p>
+
+        <h2>✨ 問題區 ✨</h2>
+        <form id="quizForm" class="question-section">
+            <div class="question-item">
+                <p>如果你喜歡上一個人，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q1" value="3"> A. 直接展現好感，找機會告白 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q1" value="2"> B. 給點暗示，讓對方自己發現 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q1" value="1"> C. 藏在心裡就好，默默關注 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>跟心動對象聊天時，你：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q2" value="3"> A. 話題滿滿，還會開玩笑製造氛圍 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q2" value="2"> B. 會挑安全話題，慢慢培養熟悉感 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q2" value="1"> C. 常常緊張，不知道該說什麼 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>如果另一半忘記重要日子，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q3" value="3"> A. 馬上表達不滿，想讓他知道我在意 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q3" value="2"> B. 有點失落，但還是笑笑帶過 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q3" value="1"> C. 表面裝沒事，其實心裡很在意 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>喜歡的人和異性走得很近時，你：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q4" value="3"> A. 直接問清楚狀況 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q4" value="2"> B. 心裡有點酸，但選擇相信對方 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q4" value="1"> C. 在心裡小劇場無限循環 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>約會要去哪裡，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q5" value="3"> A. 主動規劃，帶對方去特別的地方 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q5" value="2"> B. 一起討論，看彼此想法 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q5" value="1"> C. 隨便對方決定，自己都可以 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>吵架時，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q6" value="3"> A. 想馬上解決，直到和好才安心 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q6" value="2"> B. 冷靜一下，再好好談 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q6" value="1"> C. 選擇退讓，不想把問題鬧大 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>在班上有人喜歡你，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q7" value="3"> A. 大方回應或拒絕，講清楚比較乾脆 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q7" value="2"> B. 先觀察，慢慢試著認識他 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q7" value="1"> C. 裝傻閃避，不知道怎麼處理 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>你對另一半的期待是：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q8" value="3"> A. 要有浪漫和驚喜 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q8" value="2"> B. 能陪伴、聊得來 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q8" value="1"> C. 只要不離開就好 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>如果另一半心情不好，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q9" value="3"> A. 想盡辦法逗他開心 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q9" value="2"> B. 靜靜陪在身邊，等他願意開口 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q9" value="1"> C. 不敢打擾，怕惹他更煩 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>你的告白方式最可能是：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q10" value="3"> A. 當面直接說「我喜歡你」 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q10" value="2"> B. 傳訊息或寫紙條表達 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q10" value="1"> C. 希望對方自己感受到，不敢主動 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>在戀愛裡，你最怕的是：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q11" value="3"> A. 對方變冷淡 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q11" value="2"> B. 沒有共同話題，慢慢疏遠 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q11" value="1"> C. 被拋下，什麼都沒說清楚 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>你喜歡的戀愛氛圍是：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q12" value="3"> A. 熱烈、刺激，每天都有火花 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q12" value="2"> B. 自然、舒服，就像好朋友 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q12" value="1"> C. 安穩、固定，不需要大起大落 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>另一半突然不回訊息，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q13" value="3"> A. 馬上追問「怎麼了？」 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q13" value="2"> B. 等一等，覺得可能只是忙 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q13" value="1"> C. 不斷翻聊天紀錄，懷疑自己做錯什麼 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>你對「告白失敗」的看法是：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q14" value="3"> A. 至少努力過，不後悔 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q14" value="2"> B. 有點可惜，但可以當朋友 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q14" value="1"> C. 超挫折，可能很久不敢再喜歡人 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>在戀愛裡，你比較像是：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q15" value="3"> A. 主導者，會帶著對方一起玩 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q15" value="2"> B. 平衡者，喜歡互相討論 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q15" value="1"> C. 支持者，習慣順著對方 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>如果你很忙，另一半黏著你，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q16" value="3"> A. 說清楚狀況，找時間補償 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q16" value="2"> B. 有點壓力，但還是盡量陪伴 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q16" value="1"> C. 不好意思拒絕，累了也硬撐 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>談戀愛時，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q17" value="3"> A. 把感情放在生活第一位 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q17" value="2"> B. 感情和課業、朋友並重 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q17" value="1"> C. 常常把自己放在最後，先顧對方 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>你會因為什麼而喜歡一個人？</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q18" value="3"> A. 外表吸引＋互動有火花 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q18" value="2"> B. 個性合得來，聊得開心 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q18" value="1"> C. 對自己特別好，默默關心 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>如果另一半和你價值觀不同，你會：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q19" value="3"> A. 爭取說服他 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q19" value="2"> B. 找到妥協點 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q19" value="1"> C. 幾乎都照對方的 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <div class="question-item">
+                <p>你覺得最理想的戀愛是：</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q20" value="3"> A. 像偶像劇，充滿浪漫驚喜 </label><span class="score">(3分)</span></li>
+                    <li><label><input type="radio" name="q20" value="2"> B. 像好朋友，能互相成長 </label><span class="score">(2分)</span></li>
+                    <li><label><input type="radio" name="q20" value="1"> C. 像家人，安穩依靠 </label><span class="score">(1分)</span></li>
+                </ul>
+            </div>
+
+            <button type="submit" class="submit-btn">✨ 看我的戀愛性格！✨</button>
+        </form>
+
+        <div id="resultSection" class="result-section">
+            <div class="result-header">
+                <h2>🌟 結果解析 🌟</h2>
+                <p>你的戀愛性格是...</p>
+                <span id="finalScore" class="final-score"></span>
+            </div>
+
+            <div id="resultDetails">
+                <div id="result_55_60" class="result-item">
+                    <h4>👑 熱情引導者 <span class="score-range">(55–60分)</span></h4>
+                    <p>你是戀愛關係中的<strong>天生領導者</strong>！充滿活力和主動性，喜歡為感情製造火花和驚喜。你敢於表達愛意，也渴望得到熱烈的回應。偶爾會有點佔有慾，記得給彼此留點呼吸空間喔！</p>
+                    <p><strong>戀愛關鍵詞：</strong> 主動、浪漫、佔有慾、直球對決</p>
+                </div>
+
+                <div id="result_45_54" class="result-item">
+                    <h4>🚀 活力探險家 <span class="score-range">(45–54分)</span></h4>
+                    <p>對你來說，戀愛是一場充滿樂趣的探險！你喜歡和另一半一起嘗試新事物，製造歡聲笑語。你開朗外向，但也需要被理解和支持。戀愛讓你充滿能量，但也可能讓你容易分心，別忘了偶爾停下來感受對方的心情。</p>
+                    <p><strong>戀愛關鍵詞：</strong> 樂觀、趣味、嘗試、分享</p>
+                </div>
+
+                <div id="result_35_44" class="result-item">
+                    <h4>🌳 溫暖陪伴者 <span class="score-range">(35–44分)</span></h4>
+                    <p>你最喜歡的戀愛模式是像家人或最好的朋友一樣，舒適、自在又充滿信任。你重視日常的陪伴與心靈交流，懂得傾聽與包容，是個超級暖心的對象。你的穩定給人安全感，但偶爾也可以多展現一些不一樣的自己！</p>
+                    <p><strong>戀愛關鍵詞：</strong> 穩定、信任、傾聽、共同成長</p>
+                </div>
+
+                <div id="result_28_34" class="result-item">
+                    <h4>💧 細膩觀察家 <span class="score-range">(28–34分)</span></h4>
+                    <p>你在感情中非常細膩敏感，擅長觀察對方的情緒變化，總能在第一時間察覺不對勁。你對另一半充滿關懷，會默默付出很多，但有時會過度思考，把小問題放大。試著多表達內心，別讓自己太辛苦！</p>
+                    <p><strong>戀愛關鍵詞：</strong> 敏感、體貼、被動、渴望肯定</p>
+                </div>
+
+                <div id="result_20_27" class="result-item">
+                    <h4>🦉 慢熱守護者 <span class="score-range">(20–27分)</span></h4>
+                    <p>你在愛情裡相對慢熱，需要時間去確認自己的心意，也很難輕易展現脆弱。一旦愛上，你會非常專一且深情，願意為對方付出一切。你給予的愛像細水長流，但也要學習勇敢表達需求，別讓自己總是扮演「犧牲」的角色。</p>
+                    <p><strong>戀愛關鍵詞：</strong> 專一、深情、內斂、害怕失去</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 戀愛心理測驗 版權所有</p>
+    </footer>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單的預設提交行為
+
+            let totalScore = 0;
+            let allAnswered = true;
+            const numQuestions = 20;
+
+            for (let i = 1; i <= numQuestions; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector('input[name="' + questionName + '"]:checked');
+
+                if (selectedOption) {
+                    totalScore += parseInt(selectedOption.value);
+                } else {
+                    allAnswered = false;
+                    // 可以添加視覺提示，讓用戶知道哪題沒選
+                    // 例如: document.querySelector('.question-item:nth-child(' + i + ')').style.border = '2px solid red';
+                }
+            }
+
+            if (!allAnswered) {
+                alert('還有題目沒有選喔！請檢查後再提交。');
+                return;
+            }
+
+            // 顯示總分
+            document.getElementById('finalScore').textContent = `你的總分是：${totalScore} 分`;
+
+            // 隱藏所有結果細節
+            const resultItems = document.querySelectorAll('.result-item');
+            resultItems.forEach(item => {
+                item.style.display = 'none';
+                item.classList.remove('active'); // 移除高亮
+            });
+
+            // 根據分數顯示對應的結果並高亮
+            let resultIdToShow = '';
+            if (totalScore >= 55) {
+                resultIdToShow = 'result_55_60';
+            } else if (totalScore >= 45) {
+                resultIdToShow = 'result_45_54';
+            } else if (totalScore >= 35) {
+                resultIdToShow = 'result_35_44';
+            } else if (totalScore >= 28) {
+                resultIdToShow = 'result_28_34';
+            } else {
+                resultIdToShow = 'result_20_27';
+            }
+
+            const activeResultItem = document.getElementById(resultIdToShow);
+            if (activeResultItem) {
+                activeResultItem.style.display = 'block';
+                activeResultItem.classList.add('active'); // 添加高亮
+            }
+
+
+            // 顯示結果區塊
+            document.getElementById('resultSection').style.display = 'block';
+
+            // 平滑捲動到結果區塊
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 監聽選項點擊事件，讓點擊整個li都能選中radio
+        document.querySelectorAll('.options li').forEach(li => {
+            li.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
